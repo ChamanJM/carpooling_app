@@ -1,0 +1,90 @@
+INSTRUCCIONES MUY DETALLADAS — Desplegar en GitHub y Streamlit (para alguien SIN experiencia)
+
+PREPARACIÓN INICIAL (1) - Crear cuenta en GitHub
+------------------------------------------------
+1. Abre https://github.com y regístrate (si no tienes cuenta).
+2. Verifica tu correo si te lo piden.
+3. Crea un nuevo repositorio (New > New repository):
+   - Repository name: carpooling-app (o el que prefieras)
+   - Description: App para compartir coche - Streamlit
+   - Public (recomendado)
+   - Inicializar con README: NO es necesario (ya lo subiremos)
+   - Click en "Create repository"
+
+Opción A — SUBIR por WEB (sin Git, recomendado para no programadores)
+-------------------------------------------------------------------
+1. En tu ordenador, abre la carpeta donde descargaste y descomprimiste este paquete.
+2. Abre la página del repositorio en GitHub (https://github.com/youruser/carpooling-app)
+3. Haz click en "Add file" > "Upload files".
+4. Arrastra los archivos: app.py, requirements.txt, README.md, INSTRUCCIONES_DETALLADAS.txt
+5. Baja y pulsa "Commit changes". Espera que termine (aparecerá en la lista de archivos).
+6. ¡Listo! Tu código ya está en GitHub.
+
+Opción B — SUBIR con Git (para quienes quieran usar la terminal)
+----------------------------------------------------------------
+(Windows - PowerShell) (ejecutar como usuario normal):
+- Instalar Git: https://git-scm.com/downloads
+- Abrir PowerShell y ejecutar:
+  cd C:\ruta\a\la\carpeta
+  git init
+  git add .
+  git commit -m "Initial commit - carpooling app"
+  git branch -M main
+  git remote add origin https://github.com/TU_USUARIO/carpooling-app.git
+  git push -u origin main
+
+(Mac / Linux - Terminal):
+  brew install git   # si no tienes Homebrew, omitir
+  cd /ruta/a/la/carpeta
+  git init
+  git add .
+  git commit -m "Initial commit - carpooling app"
+  git branch -M main
+  git remote add origin https://github.com/TU_USUARIO/carpooling-app.git
+  git push -u origin main
+
+DESPLEGAR EN STREAMLIT CLOUD (share.streamlit.io)
+-------------------------------------------------
+1. Ve a https://share.streamlit.io y regístrate (Login with GitHub).
+2. Haz click en "New app".
+3. Selecciona tu repositorio (carpooling-app), branch = main, file = app.py.
+4. Click "Deploy".
+5. Streamlit instalará dependencias (pip install -r requirements.txt) y en unos segundos tendrás tu App pública.
+6. Cada vez que hagas `git push` a main, Streamlit redeployará automáticamente.
+
+EJECUTAR LOCALMENTE (para probar antes de subir)
+------------------------------------------------
+(Windows - PowerShell):
+  1) Instalar Python 3.10+ desde python.org (marca 'Add Python to PATH' al instalar)
+  2) Abrir PowerShell
+  3) cd C:\ruta\a\la\carpeta
+  4) python -m venv .venv
+  5) .\.venv\Scripts\Activate.ps1
+  6) pip install -r requirements.txt
+  7) streamlit run app.py
+
+(Mac / Linux - Terminal):
+  1) Instalar Python 3.10+ (brew install python3) o desde python.org
+  2) Abrir Terminal
+  3) cd /ruta/a/la/carpeta
+  4) python3 -m venv .venv
+  5) source .venv/bin/activate
+  6) pip install -r requirements.txt
+  7) streamlit run app.py
+
+ACTUALIZACIONES FUTURAS (v10, v11, ...)
+--------------------------------------
+1. Edita app.py con tus mejoras locales.
+2. Prueba localmente (streamlit run app.py).
+3. Sube los cambios a GitHub (por web o git push).
+4. Streamlit redeployará automáticamente.
+5. Aumenta versión en README o en un archivo VERSION.txt si lo deseas.
+
+ERRORES COMUNES y SOLUCIONES RÁPIDAS
+----------------------------------
+- Si Streamlit falla por falta de dependencia: añade la librería en requirements.txt y vuelve a subir.
+- Si la app no aparece en Streamlit: revisa logs en la página de tu app (Settings > Logs)
+- Si tu app necesita guardar datos persistentes: Streamlit Cloud no guarda archivos entre deploys. Usa Google Sheets o una base de datos externa para persistencia.
+
+--------------------------------------------------
+FIN - Si quieres, puedo subir esto a un repositorio público que yo cree temporalmente para que veas cómo queda y te lo enseño.
