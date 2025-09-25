@@ -4,7 +4,7 @@ import json, os, io
 from datetime import date, datetime, timedelta
 
 st.set_page_config(page_title='Carpooling App', layout='wide')
-st.title('🚗 Carpooling App — Versión limpia para Streamlit')
+st.title('🚗 Carpooling App')
 st.caption('Programado por @Jhamirley · 2025 (beta)')
 
 DATA_FILE = 'data_streamlit.json'
@@ -47,7 +47,7 @@ def month_workdays(y, m):
 
 workdays = month_workdays(year, month)
 
-st.header('👤 Registro de usuario (limpio)')
+st.header('👤 Registro de usuario')
 with st.form('form_reg'):
     name = st.text_input('Nombre completo')
     email = st.text_input('Email (opcional)')
@@ -81,7 +81,7 @@ else:
     st.info('No hay usuarios registrados aún.')
 
 st.markdown('---')
-st.header('🕒 Registro de horarios (por día)')
+st.header('🕒 Registro de horarios')
 if not users:
     st.info('Añade al menos un usuario para configurar horarios.')
 else:
@@ -111,8 +111,8 @@ else:
         st.success(f'Horario guardado para {user} en {day}.')
 
 st.markdown('---')
-st.header('📅 Previsualizar cuadrante y cálculo compensaciones')
-if st.button('Previsualizar cuadrante'):
+st.header('📅 Visualizar cuadrante y Compensaciones €')
+if st.button('Visualizar cuadrante'):
     assignments = {}
     driver_counts = {u: 0 for u in users.keys()}
     earnings = {}
